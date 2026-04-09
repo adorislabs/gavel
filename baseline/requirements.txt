@@ -1,0 +1,11 @@
+pandas>=2.0
+numpy>=1.24
+requests
+python-dotenv
+google-genai>=1.0
+sentence-transformers>=2.2
+faiss-cpu
+scikit-learn
+pyyaml
+tqdm
+jupyter

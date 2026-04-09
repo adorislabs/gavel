@@ -1,0 +1,40 @@
+---CASE---
+Chief Complaint: 78-year-old female admitted with acute decompensated heart failure and hypertension. No pneumonia noted. Patient on IV furosemide and vancomycin.
+History of Present Illness: Mrs. Johnson is a 78-year-old female with prior history of HFpEF (preserved ejection fraction), hypertension, and type 2 diabetes. She presented with worsening dyspnea, lower extremity edema, and weight gain of 8 lbs over 1 week. Initial BNP was 1850 pg/mL. Echocardiogram showed preserved EF at 55% with diastolic dysfunction grade II. No acute coronary syndrome. She was started on IV furosemide 40mg BID with good diuretic response.
+Hospital Course: Aggressive diuresis with IV furosemide resulted in weight loss of 5.4 kg. Symptoms improved markedly. Transitioned to oral torsemide. Blood cultures were drawn on admission due to mild leukocytosis — negative at 48 hours. Vancomycin was started empirically and discontinued after negative cultures.
+Discharge Diagnosis: 1. Acute exacerbation of diastolic heart failure (HFpEF). 2. Hypertension. 3. Type 2 diabetes mellitus.
+Discharge Medications: Torsemide 20mg PO daily, Lisinopril 10mg PO daily, Metformin 500mg PO BID.
+DRG_CODE: 292
+ICD9_CODE: 428.31
+---CASE---
+Chief Complaint: 65-year-old male presented with cellulitis of right lower leg, diabetes mellitus type 2, IV vancomycin started in ED.
+History of Present Illness: Mr. Davis is a 65-year-old male with history of diabetes mellitus type 2 and peripheral vascular disease who presented with 3-day history of expanding redness, warmth, and tenderness of the right lower leg. He had a minor skin abrasion from gardening 5 days prior. No fever on presentation but noted chills at home.
+Hospital Course: Admitted for IV antibiotic therapy. Started on vancomycin 1g IV Q12H. Blood cultures drawn — negative. Wound care with daily dressing changes. Erythema margins marked and tracked — progressive improvement over 72 hours. No abscess formation. Transitioned to oral antibiotics on day 3.
+Discharge Diagnosis: 1. Cellulitis, right lower leg. 2. Diabetes mellitus type 2.
+Discharge Medications: Doxycycline 100mg PO BID x 10 days, Metformin 1000mg PO BID.
+DRG_CODE: 603
+ICD9_CODE: 682.6
+---CASE---
+Chief Complaint: 72-year-old female with severe sepsis secondary to Staphylococcus aureus vertebral osteomyelitis.
+History of Present Illness: Ms. Thompson, a 72-year-old female with history of vertebral compression fractures and a recent urinary tract infection treated with oral antibiotics, presented with severe new-onset lower back pain, chills, and spiking fevers. MRI showed L3-L4 discitis and osteomyelitis with prevertebral abscess. Blood cultures grew Staphylococcus aureus.
+Hospital Course: Admitted to ICU with severe sepsis. Required aggressive fluid resuscitation and brief vasopressor support (phenylephrine). Developed transient acute kidney injury which improved with fluids. Started on IV vancomycin and cefepime, narrowed to oxacillin based on sensitivities. Neurosurgery consulted — no immediate surgical intervention needed.
+Discharge Diagnosis: 1. Severe sepsis secondary to S. aureus vertebral osteomyelitis. 2. Acute kidney injury, resolved. 3. Chronic back pain.
+Discharge Medications: Oxacillin IV via PICC line (6 weeks), Acetaminophen PRN.
+DRG_CODE: 871
+ICD9_CODE: 995.92
+---CASE---
+Chief Complaint: 22-year-old male admitted with severe catatonia, mutism, and waxy flexibility.
+History of Present Illness: Patient with no prior psychiatric history presented with progressively worsening psychomotor disturbance over 3 days. Mute, maintained uncomfortable postures for extended periods, waxy flexibility. Unable to eat or drink. Brain imaging and CSF analysis unremarkable. Family reported recent social withdrawal.
+Hospital Course: Admitted to psychiatric unit. Lorazepam challenge successful — significant improvement after 4mg IV. Continued lorazepam 2mg PO TID. Atypical antipsychotic clozapine 12.5mg initiated, titrated slowly. Over 14 days, catatonic symptoms largely resolved. Began verbalizing paranoid ideation.
+Discharge Diagnosis: Schizophrenia with catatonia, provisional.
+Discharge Medications: Lorazepam 2mg PO TID, Clozapine 25mg PO daily.
+DRG_CODE: 885
+ICD9_CODE: 295.90
+---CASE---
+Chief Complaint: 50-year-old male with acute pyelonephritis, 3 days of right flank pain, fever 101.8F.
+History of Present Illness: Previously healthy male with controlled hyperlipidemia. No prior UTIs or kidney stones. Presented with progressive right flank pain, nausea, vomiting, and chills.
+Hospital Course: Labs showed leukocytosis (WBC 17.1), mild acute kidney injury (Cr 1.3 from baseline 0.9). Urinalysis positive for pyuria, nitrites, bacteria. Renal US negative for hydronephrosis. Started IV cefepime. Fever resolved within 24 hours. Creatinine returned to baseline. Urine culture grew Pseudomonas sensitive to cefepime and ciprofloxacin. Transitioned to oral ciprofloxacin.
+Discharge Diagnosis: 1. Acute pyelonephritis. 2. Acute kidney injury, resolved.
+Discharge Medications: Ciprofloxacin 750mg daily x 10 days.
+DRG_CODE: 690
+ICD9_CODE: 590.10

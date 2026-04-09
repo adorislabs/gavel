@@ -1,0 +1,222 @@
+{
+  "_comment": "Data-driven DRG assignment rules. M3 loads these at runtime — no hardcoded Python per-DRG.",
+
+  "severity_classification": {
+    "MCC": {
+      "description": "Major Complications or Comorbidities",
+      "conditions": [
+        "septic shock", "cardiogenic shock", "hemorrhagic shock", "hypovolemic shock",
+        "respiratory failure", "acute respiratory distress syndrome", "ARDS",
+        "disseminated intravascular coagulation", "DIC",
+        "acute kidney injury requiring dialysis",
+        "cardiac arrest",
+        "intubation", "mechanical ventilation",
+        "vasopressor", "norepinephrine", "vasopressin", "epinephrine drip",
+        "ECMO", "extracorporeal membrane oxygenation",
+        "intensive care", "ICU",
+        "organ failure", "multi-organ",
+        "status epilepticus"
+      ],
+      "downgrade_qualifiers": ["mild", "trace", "borderline", "resolving", "improving"]
+    },
+    "CC": {
+      "description": "Complications or Comorbidities",
+      "conditions": [
+        "COPD", "chronic obstructive pulmonary",
+        "hypertension", "HTN",
+        "diabetes mellitus", "diabetes", "DM", "type 2 diabetes",
+        "chronic kidney disease", "CKD",
+        "atrial fibrillation", "AFib",
+        "anemia",
+        "obesity",
+        "dyslipidemia", "hyperlipidemia",
+        "alcohol use disorder",
+        "GERD", "gastroesophageal reflux",
+        "hypothyroidism",
+        "BPH", "benign prostatic hyperplasia",
+        "mild cognitive impairment",
+        "coronary artery disease", "CAD",
+        "peripheral vascular disease",
+        "DVT", "deep vein thrombosis",
+        "malnutrition"
+      ]
+    }
+  },
+
+  "drg_groups": {
+    "heart_failure": {
+      "codes": {
+        "291": {"severity": "MCC", "name": "Heart Failure & Shock with MCC"},
+        "292": {"severity": "CC",  "name": "Heart Failure & Shock with CC"},
+        "293": {"severity": "NONE","name": "Heart Failure & Shock without CC/MCC"}
+      },
+      "required_evidence": {
+        "type": "ANY_OF",
+        "diagnoses": [
+          "heart failure", "HF", "HFrEF", "HFpEF",
+          "cardiomyopathy", "dilated cardiomyopathy", "ischemic cardiomyopathy",
+          "myocarditis", "cardiogenic shock",
+          "acute decompensated heart failure", "systolic heart failure",
+          "diastolic heart failure", "congestive heart failure"
+        ]
+      },
+      "notes": "CC/MCC boundary is the primary classification decision. 291 vs 292 is ~$3500 revenue difference."
+    },
+
+    "sepsis": {
+      "codes": {
+        "870": {"severity": "MCC", "name": "Septicemia/Severe Sepsis with MV >96hr"},
+        "871": {"severity": "MCC", "name": "Septicemia/Severe Sepsis without MV >96hr with MCC"},
+        "872": {"severity": "CC",  "name": "Septicemia/Severe Sepsis without MV >96hr without MCC"}
+      },
+      "required_evidence": {
+        "type": "ANY_OF",
+        "diagnoses": [
+          "sepsis", "septicemia", "severe sepsis", "septic shock",
+          "bacteremia", "urosepsis", "systemic inflammatory response"
+        ]
+      }
+    },
+
+    "psychoses": {
+      "codes": {
+        "885": {"severity": "ANY", "name": "Psychoses"}
+      },
+      "required_evidence": {
+        "type": "ANY_OF",
+        "diagnoses": [
+          "psychosis", "psychoses", "psychotic features",
+          "schizophrenia", "schizophreniform", "schizoaffective",
+          "bipolar disorder", "bipolar I", "bipolar II",
+          "manic episode", "mania",
+          "hallucination", "auditory hallucination", "visual hallucination",
+          "delusion", "nihilistic delusion",
+          "disorganized speech", "disorganized thinking", "disorganized behavior",
+          "catatonia"
+        ]
+      }
+    },
+
+    "joint_replacement": {
+      "codes": {
+        "469": {"severity": "MCC", "name": "Major Joint Replacement with MCC"},
+        "470": {"severity": "NONE_OR_CC", "name": "Major Joint Replacement without MCC"}
+      },
+      "required_evidence": {
+        "type": "ANY_OF",
+        "diagnoses": [
+          "total knee arthroplasty", "total hip arthroplasty",
+          "joint replacement", "knee replacement", "hip replacement",
+          "arthroplasty"
+        ]
+      }
+    },
+
+    "cellulitis": {
+      "codes": {
+        "602": {"severity": "MCC", "name": "Cellulitis with MCC"},
+        "603": {"severity": "NONE_OR_CC", "name": "Cellulitis without MCC"}
+      },
+      "required_evidence": {
+        "type": "ANY_OF",
+        "diagnoses": [
+          "cellulitis", "skin infection", "abscess",
+          "preseptal cellulitis", "orbital cellulitis",
+          "wound infection", "soft tissue infection"
+        ]
+      }
+    },
+
+    "kidney_uti": {
+      "codes": {
+        "689": {"severity": "MCC", "name": "Kidney & UTI with MCC"},
+        "690": {"severity": "NONE_OR_CC", "name": "Kidney & UTI without MCC"}
+      },
+      "required_evidence": {
+        "type": "ANY_OF",
+        "diagnoses": [
+          "pyelonephritis", "urinary tract infection", "UTI",
+          "cystitis", "urosepsis", "kidney infection"
+        ]
+      }
+    },
+
+    "renal_failure": {
+      "codes": {
+        "682": {"severity": "MCC", "name": "Renal Failure with MCC"},
+        "683": {"severity": "CC",  "name": "Renal Failure with CC"},
+        "684": {"severity": "NONE","name": "Renal Failure without CC/MCC"}
+      },
+      "required_evidence": {
+        "type": "ANY_OF",
+        "diagnoses": [
+          "renal failure", "acute kidney injury", "AKI",
+          "chronic kidney disease", "CKD", "ESRD", "end-stage renal disease",
+          "renal insufficiency", "nephritis", "lupus nephritis",
+          "nephropathy", "nephrotic syndrome",
+          "hyperkalemia", "uremia", "uremic",
+          "dialysis", "hemodialysis"
+        ]
+      }
+    },
+
+    "gi_hemorrhage": {
+      "codes": {
+        "377": {"severity": "MCC", "name": "GI Hemorrhage with MCC"},
+        "378": {"severity": "CC",  "name": "GI Hemorrhage with CC"},
+        "379": {"severity": "NONE","name": "GI Hemorrhage without CC/MCC"}
+      },
+      "required_evidence": {
+        "type": "ANY_OF",
+        "diagnoses": [
+          "gastrointestinal hemorrhage", "GI bleed", "GI hemorrhage",
+          "upper GI bleed", "lower GI bleed",
+          "melena", "hematochezia", "hematemesis",
+          "esophageal varices bleeding", "peptic ulcer bleed"
+        ]
+      }
+    },
+
+    "digestive_disorders": {
+      "codes": {
+        "391": {"severity": "MCC", "name": "Esophagitis/Gastroenteritis/Digestive Disorders with MCC"},
+        "392": {"severity": "NONE_OR_CC", "name": "Esophagitis/Gastroenteritis/Digestive Disorders without MCC"}
+      },
+      "required_evidence": {
+        "type": "ANY_OF",
+        "diagnoses": [
+          "esophagitis", "gastroenteritis", "gastritis", "gastropathy",
+          "GERD", "peptic ulcer", "duodenitis",
+          "dyspepsia", "functional dyspepsia",
+          "digestive disorder", "gastroparesis",
+          "non-ulcer dyspepsia", "epigastric pain"
+        ]
+      }
+    }
+  },
+
+  "mutual_exclusion_groups": [
+    {"group": "heart_failure", "codes": [291, 292, 293], "reason": "Same MDC — severity determines code"},
+    {"group": "sepsis",        "codes": [870, 871, 872], "reason": "Same MDC — severity determines code"},
+    {"group": "renal_failure", "codes": [682, 683, 684], "reason": "Same MDC — severity determines code"},
+    {"group": "gi_hemorrhage", "codes": [377, 378, 379], "reason": "Same MDC — severity determines code"},
+    {"group": "cellulitis",    "codes": [602, 603],      "reason": "Same MDC — severity determines code"},
+    {"group": "kidney_uti",    "codes": [689, 690],      "reason": "Same MDC — severity determines code"},
+    {"group": "digestive",     "codes": [391, 392],      "reason": "Same MDC — severity determines code"}
+  ],
+
+  "priority_rules": [
+    {
+      "rule": "PRIMARY_DIAGNOSIS_PRIORITY",
+      "description": "When multiple DRG groups match, the primary diagnosis determines the DRG group. Secondary conditions only affect CC/MCC severity within the primary group."
+    },
+    {
+      "rule": "SEVERITY_LADDER",
+      "description": "Within a group, assign the code matching the patient's highest verified severity level: MCC > CC > NONE."
+    },
+    {
+      "rule": "EVIDENCE_SUFFICIENCY",
+      "description": "A DRG is PROVED only when required evidence is present AND severity level matches. REFUTED when evidence is present but severity doesn't match. UNDETERMINED when evidence is ambiguous."
+    }
+  ]
+}

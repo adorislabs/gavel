@@ -1,0 +1,103 @@
+{
+  "metrics": {
+    "top1_accuracy": 0.06666666666666667,
+    "top3_accuracy": 0.06666666666666667,
+    "macro_f1": 0.07407407407407407
+  },
+  "predictions": [
+    {
+      "true_code": 690,
+      "predicted_codes": [
+        690,
+        885,
+        292
+      ],
+      "discharge_summary": "**Patient:** Jane Doe, 78-year-old female.\n**Chief Complaint:** Acute onset right flank pain, dysuria, and subjective fevers for 24 hours.\n**History of Present Illness:** Patient presented to the ED w...",
+      "n_similar_retrieved": 20
+    },
+    {
+      "true_code": 603,
+      "predicted_codes": [],
+      "discharge_summary": "Chief Complaint: Left forearm swelling and pain.\nHistory of Present Illness: Mr. David Chen, a 45-year-old male, presented with a 4-day history of increasing redness, heat, and tenderness over his lef...",
+      "n_similar_retrieved": 20
+    },
+    {
+      "true_code": 470,
+      "predicted_codes": [],
+      "discharge_summary": "Patient Name: Fiona Green\nDOB: 02/28/1956 (68 y.o.)\nSex: Female\nAdmission Date: 04/15/2024\nDischarge Date: 04/17/2024\n\nChief Complaint: Severe right knee pain, worse than left.\n\nHistory of Present Ill...",
+      "n_similar_retrieved": 20
+    },
+    {
+      "true_code": 292,
+      "predicted_codes": [],
+      "discharge_summary": "**Discharge Summary**\n**Patient:** Susan Davis, 68F\n**Admission Date:** 2024-02-18\n**Discharge Date:** 2024-02-23\n\n**Chief Complaint:** 68-year-old female presenting with 1-week history of worsening d...",
+      "n_similar_retrieved": 20
+    },
+    {
+      "true_code": 470,
+      "predicted_codes": [],
+      "discharge_summary": "Patient Name: Brenda Chen\nDOB: 08/22/1958 (65 y.o.)\nSex: Female\nAdmission Date: 03/18/2024\nDischarge Date: 03/20/2024\n\nChief Complaint: Severe right hip pain, limiting ambulation and sleep.\n\nHistory o...",
+      "n_similar_retrieved": 20
+    },
+    {
+      "true_code": 378,
+      "predicted_codes": [],
+      "discharge_summary": "**Chief Complaint:** 62-year-old male admitted for generalized weakness and black, tarry stools for the past three days.\n\n**History of Present Illness:** Patient with a history of essential hypertensi...",
+      "n_similar_retrieved": 20
+    },
+    {
+      "true_code": 291,
+      "predicted_codes": [],
+      "discharge_summary": "CHIEF COMPLAINT: 75-year-old male admitted with worsening shortness of breath, persistent cough, and leg swelling.\nHISTORY OF PRESENT ILLNESS: Patient has a history of dilated cardiomyopathy (EF 15%),...",
+      "n_similar_retrieved": 20
+    },
+    {
+      "true_code": 871,
+      "predicted_codes": [],
+      "discharge_summary": "CHIEF COMPLAINT: Severe abdominal pain and fever.\nHISTORY OF PRESENT ILLNESS: Ms. Sarah Jones, a 55-year-old female with a history of recurrent diverticulitis, presented with 18 hours of worsening lef...",
+      "n_similar_retrieved": 20
+    },
+    {
+      "true_code": 291,
+      "predicted_codes": [],
+      "discharge_summary": "CHIEF COMPLAINT: 45-year-old female presenting with sudden onset chest pain, dyspnea, and lightheadedness.\nHISTORY OF PRESENT ILLNESS: Patient has no significant past medical history except for a rece...",
+      "n_similar_retrieved": 20
+    },
+    {
+      "true_code": 603,
+      "predicted_codes": [],
+      "discharge_summary": "Chief Complaint: Left facial swelling and redness around the eye.\nHistory of Present Illness: Ms. Chloe Davis, a 28-year-old female, presented with rapidly progressing swelling, erythema, and tenderne...",
+      "n_similar_retrieved": 20
+    },
+    {
+      "true_code": 683,
+      "predicted_codes": [],
+      "discharge_summary": "CHIEF COMPLAINT: 28-year-old female, known to have ESRD on hemodialysis, presented after missing two consecutive dialysis sessions, complaining of increasing fatigue, nausea, and shortness of breath.\n...",
+      "n_similar_retrieved": 20
+    },
+    {
+      "true_code": 291,
+      "predicted_codes": [],
+      "discharge_summary": "CHIEF COMPLAINT: 78-year-old male admitted with generalized weakness, fatigue, and new-onset confusion.\nHISTORY OF PRESENT ILLNESS: Patient has a known history of ischemic cardiomyopathy (EF 30%), mul...",
+      "n_similar_retrieved": 20
+    },
+    {
+      "true_code": 885,
+      "predicted_codes": [],
+      "discharge_summary": "Patient Name: Johnathan M. Vance\nDOB: 05/12/2000 (23 y.o.)\nSex: Male\n\nChief Complaint: Presented to the Emergency Department with family stating patient was acting bizarrely, claiming his neighbors we...",
+      "n_similar_retrieved": 20
+    },
+    {
+      "true_code": 603,
+      "predicted_codes": [],
+      "discharge_summary": "Chief Complaint: Right lower leg redness and swelling for 3 days.\nHistory of Present Illness: Ms. Eleanor Vance, a 78-year-old female, presented to the Emergency Department with progressive erythema, ...",
+      "n_similar_retrieved": 20
+    },
+    {
+      "true_code": 690,
+      "predicted_codes": [],
+      "discharge_summary": "**Patient:** Robert Smith, 55-year-old male.\n**Chief Complaint:** Severe suprapubic pain, urinary urgency, and gross hematuria for two days.\n**History of Present Illness:** Patient presented to the em...",
+      "n_similar_retrieved": 20
+    }
+  ]
+}

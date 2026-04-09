@@ -1,0 +1,227 @@
+{
+  "code_system": "ICD-9-CM",
+  "description": "Primary diagnosis ICD-9 code prediction rules. Maps clinical findings to specific ICD-9-CM codes. Covers a focused subset (~25 codes) across 8 clinical domains.",
+
+  "severity_classification": {
+    "MCC": {
+      "conditions": [
+        "septic shock", "cardiogenic shock", "respiratory failure",
+        "ARDS", "DIC", "acute kidney injury requiring dialysis",
+        "cardiac arrest", "intubation", "mechanical ventilation",
+        "vasopressor", "norepinephrine", "ECMO", "ICU",
+        "multi-organ failure", "status epilepticus"
+      ]
+    },
+    "CC": {
+      "conditions": [
+        "COPD", "hypertension", "diabetes", "CKD", "AFib",
+        "anemia", "obesity", "dyslipidemia", "alcohol use disorder",
+        "GERD", "hypothyroidism", "BPH", "CAD", "DVT"
+      ]
+    }
+  },
+
+  "icd9_groups": {
+    "heart_failure": {
+      "codes": {
+        "428.0": {
+          "name": "Congestive heart failure, unspecified",
+          "specificity": "DEFAULT",
+          "required_keywords": ["heart failure", "CHF", "congestive heart failure"],
+          "exclude_keywords": ["systolic", "diastolic", "HFrEF", "HFpEF", "preserved", "reduced"]
+        },
+        "428.20": {
+          "name": "Unspecified systolic heart failure",
+          "specificity": "SUBTYPE",
+          "required_keywords": ["systolic heart failure", "HFrEF", "reduced ejection fraction"],
+          "exclude_keywords": ["acute"]
+        },
+        "428.21": {
+          "name": "Acute systolic heart failure",
+          "specificity": "SPECIFIC",
+          "required_keywords": ["acute systolic", "acute HFrEF", "acute decompensated systolic"],
+          "subtype_of": "428.20"
+        },
+        "428.22": {
+          "name": "Chronic systolic heart failure",
+          "specificity": "SPECIFIC",
+          "required_keywords": ["chronic systolic", "chronic HFrEF"],
+          "subtype_of": "428.20"
+        },
+        "428.30": {
+          "name": "Unspecified diastolic heart failure",
+          "specificity": "SUBTYPE",
+          "required_keywords": ["diastolic heart failure", "HFpEF", "preserved ejection fraction"],
+          "exclude_keywords": ["acute"]
+        },
+        "428.31": {
+          "name": "Acute diastolic heart failure",
+          "specificity": "SPECIFIC",
+          "required_keywords": ["acute diastolic", "acute HFpEF", "acute exacerbation of diastolic", "acute decompensated diastolic", "exacerbation of diastolic heart failure", "acute exacerbation of heart failure"],
+          "subtype_of": "428.30"
+        },
+        "428.32": {
+          "name": "Chronic diastolic heart failure",
+          "specificity": "SPECIFIC",
+          "required_keywords": ["chronic diastolic", "chronic HFpEF"],
+          "subtype_of": "428.30"
+        }
+      },
+      "group_keywords": ["heart failure", "HF", "HFrEF", "HFpEF", "cardiomyopathy", "CHF"]
+    },
+
+    "sepsis": {
+      "codes": {
+        "995.91": {
+          "name": "Sepsis",
+          "specificity": "DEFAULT",
+          "required_keywords": ["sepsis", "septicemia"],
+          "exclude_keywords": ["severe sepsis", "septic shock"]
+        },
+        "995.92": {
+          "name": "Severe sepsis",
+          "specificity": "SPECIFIC",
+          "required_keywords": ["severe sepsis", "sepsis with organ dysfunction"],
+          "exclude_keywords": ["septic shock"]
+        },
+        "785.52": {
+          "name": "Septic shock",
+          "specificity": "SPECIFIC",
+          "required_keywords": ["septic shock", "vasopressor", "norepinephrine"]
+        },
+        "038.9": {
+          "name": "Unspecified septicemia",
+          "specificity": "FALLBACK",
+          "required_keywords": ["septicemia", "bacteremia", "blood culture positive"]
+        }
+      },
+      "group_keywords": ["sepsis", "septic", "septicemia", "bacteremia"]
+    },
+
+    "cellulitis": {
+      "codes": {
+        "682.6": {
+          "name": "Cellulitis of leg",
+          "specificity": "SPECIFIC",
+          "required_keywords": ["cellulitis"],
+          "site_keywords": ["leg", "lower extremity", "shin", "calf", "thigh", "knee"]
+        },
+        "682.7": {
+          "name": "Cellulitis of foot",
+          "specificity": "SPECIFIC",
+          "required_keywords": ["cellulitis"],
+          "site_keywords": ["foot", "toe", "ankle", "plantar", "sole"]
+        },
+        "682.9": {
+          "name": "Cellulitis of unspecified site",
+          "specificity": "DEFAULT",
+          "required_keywords": ["cellulitis"]
+        }
+      },
+      "group_keywords": ["cellulitis", "skin infection", "abscess"]
+    },
+
+    "pyelonephritis_uti": {
+      "codes": {
+        "590.10": {
+          "name": "Acute pyelonephritis without lesion of renal medullary necrosis",
+          "specificity": "SPECIFIC",
+          "required_keywords": ["acute pyelonephritis", "pyelonephritis"]
+        },
+        "590.80": {
+          "name": "Pyelonephritis, unspecified",
+          "specificity": "DEFAULT",
+          "required_keywords": ["pyelonephritis"],
+          "exclude_keywords": ["acute"]
+        },
+        "599.0": {
+          "name": "Urinary tract infection, site not specified",
+          "specificity": "DEFAULT",
+          "required_keywords": ["urinary tract infection", "UTI", "cystitis", "dysuria", "pyuria"]
+        }
+      },
+      "group_keywords": ["urinary tract infection", "UTI", "pyelonephritis", "cystitis", "dysuria"]
+    },
+
+    "renal_failure": {
+      "codes": {
+        "584.9": {
+          "name": "Acute kidney failure, unspecified",
+          "specificity": "DEFAULT",
+          "required_keywords": ["acute kidney injury", "acute kidney failure", "AKI", "acute renal failure"]
+        },
+        "585.9": {
+          "name": "Chronic kidney disease, unspecified",
+          "specificity": "DEFAULT",
+          "required_keywords": ["chronic kidney disease", "CKD", "chronic renal failure", "ESRD"]
+        }
+      },
+      "group_keywords": ["kidney", "renal failure", "AKI", "CKD", "renal"]
+    },
+
+    "gi_hemorrhage": {
+      "codes": {
+        "578.0": {
+          "name": "Hematemesis",
+          "specificity": "SPECIFIC",
+          "required_keywords": ["hematemesis", "vomiting blood", "bloody emesis", "coffee ground emesis"]
+        },
+        "578.1": {
+          "name": "Melena",
+          "specificity": "SPECIFIC",
+          "required_keywords": ["melena", "black stool", "tarry stool"]
+        },
+        "578.9": {
+          "name": "Hemorrhage of GI tract, unspecified",
+          "specificity": "DEFAULT",
+          "required_keywords": ["GI hemorrhage", "GI bleeding", "gastrointestinal bleeding", "rectal bleeding", "hematochezia"]
+        }
+      },
+      "group_keywords": ["GI hemorrhage", "GI bleeding", "hematemesis", "melena", "hematochezia"]
+    },
+
+    "digestive_disorders": {
+      "codes": {
+        "535.00": {
+          "name": "Acute gastritis without mention of hemorrhage",
+          "specificity": "SPECIFIC",
+          "required_keywords": ["acute gastritis", "gastritis"]
+        },
+        "558.9": {
+          "name": "Other and unspecified noninfectious gastroenteritis and colitis",
+          "specificity": "DEFAULT",
+          "required_keywords": ["gastroenteritis", "colitis", "enteritis", "esophagitis"]
+        }
+      },
+      "group_keywords": ["gastritis", "gastroenteritis", "esophagitis", "colitis", "digestive"]
+    },
+
+    "psychoses": {
+      "codes": {
+        "295.90": {
+          "name": "Unspecified schizophrenia, unspecified condition",
+          "specificity": "SPECIFIC",
+          "required_keywords": ["schizophrenia", "schizoaffective"]
+        },
+        "296.40": {
+          "name": "Bipolar I disorder, most recent episode manic, unspecified",
+          "specificity": "SPECIFIC",
+          "required_keywords": ["bipolar", "manic episode", "mania"]
+        },
+        "298.9": {
+          "name": "Unspecified psychosis",
+          "specificity": "DEFAULT",
+          "required_keywords": ["psychosis", "psychotic", "hallucination", "delusion", "catatonia"]
+        }
+      },
+      "group_keywords": ["psychosis", "schizophrenia", "bipolar", "manic", "catatonia", "hallucination"]
+    }
+  },
+
+  "mutual_exclusion_groups": [
+    {"group": "heart_failure_type", "codes": ["428.20", "428.30"], "reason": "Systolic vs diastolic — cannot be both primary dx"},
+    {"group": "sepsis_grade", "codes": ["995.91", "995.92", "785.52"], "reason": "Assign most severe that applies"},
+    {"group": "uti_vs_pyelo", "codes": ["590.10", "599.0"], "reason": "Pyelonephritis is more specific than UTI"},
+    {"group": "renal_acute_vs_chronic", "codes": ["584.9", "585.9"], "reason": "Acute vs chronic — assign by presentation"}
+  ]
+}
